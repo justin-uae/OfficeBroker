@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  /* Without this, browsers in OS/system dark mode auto-darken native form
+     controls (input/textarea text can render white-on-white) since the site
+     itself is light-only and never declares a color scheme. */
+  color-scheme: light;
+}
+
+body {
+  @apply text-slate-800 bg-white;
+}
+
+.prose-content p {
+  @apply mb-5 leading-relaxed text-slate-700;
+}
