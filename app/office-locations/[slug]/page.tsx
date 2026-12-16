@@ -9,6 +9,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactForm from "@/components/ContactForm";
 import PricingCard from "@/components/PricingCard";
 import { pageMetadata } from "@/lib/seo";
+import { packageOffer } from "@/lib/schema";
 
 export function generateStaticParams() {
   return FEATURED_BUILDINGS.map((b) => ({ slug: b.slug }));
@@ -34,23 +35,27 @@ export default function BuildingPage({ params }: { params: { slug: string } }) {
     .map((slug) => GUIDES.find((g) => g.slug === slug))
     .filter((g): g is (typeof GUIDES)[number] => Boolean(g));
 
+  // The building is a Place where Office Broker offers packages — not a business Office Broker
+  // owns, so no parentOrganization, and no broker phone number attributed to the building.
+  const pageUrl = `${SITE.url}/office-locations/${building.slug}/`;
   const placeJsonLd = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "Place",
+    "@id": `${pageUrl}#place`,
     name: building.name,
     description: building.description,
+    url: pageUrl,
+    image: `${SITE.url}/images/office-locations/${building.slug}.jpg`,
     address: {
       "@type": "PostalAddress",
+      ...(area ? { addressRegion: area.name } : {}),
       addressLocality: "Abu Dhabi",
       addressCountry: "AE",
     },
-    telephone: SITE.phone,
-    url: `${SITE.url}/office-locations/${building.slug}/`,
-    parentOrganization: {
-      "@type": "RealEstateAgent",
-      name: SITE.name,
-      url: SITE.url,
-    },
+    amenityFeature: building.amenities.map((a) => ({ "@type": "LocationFeatureSpecification", name: a, value: true })),
+    makesOffer: PRICING_PACKAGES.map((pkg) =>
+      packageOffer(pkg, { url: pageUrl, location: { name: building.name, url: pageUrl } }),
+    ),
   };
 
   return (
@@ -65,7 +70,7 @@ export default function BuildingPage({ params }: { params: { slug: string } }) {
               { label: "Office Locations", href: "/office-locations" },
               { label: building.name },
             ]}
-          />
+          tone="dark" />
           <h1 className="mt-4 text-4xl font-bold max-w-3xl">Office Space at {building.name}, Abu Dhabi</h1>
           <p className="mt-3 text-brand-200 max-w-2xl">
             Coworking from {PRICING_PACKAGES[0].price} AED/month, private offices from {PRICING_PACKAGES[1].price}{" "}

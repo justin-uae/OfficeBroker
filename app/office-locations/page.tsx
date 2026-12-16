@@ -36,10 +36,10 @@ export default function OfficeLocationsPage() {
                 />
               </div>
               <div className="p-6">
-                <h3 className="font-semibold text-slate-900">{b.name}</h3>
+                <h2 className="font-semibold text-slate-900">{b.name}</h2>
                 <p className="mt-2 text-sm text-slate-600">{b.blurb}</p>
                 <Link href={`/office-locations/${b.slug}`} className="mt-4 inline-block text-sm font-semibold text-brand-700">
-                  Learn More →
+                  Learn More<span className="sr-only"> about {b.name}</span> →
                 </Link>
               </div>
             </div>

@@ -3,16 +3,19 @@ Options -Indexes
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Force HTTPS
-  RewriteCond %{HTTPS} off
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Canonical origin is https://www.officebroker.ae. HTTP and/or the bare domain go there in a
+  # single 301 hop (separate HTTPS-then-www rules would chain two redirects for http://officebroker.ae).
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} !^www\. [NC]
+  RewriteRule ^(.*)$ https://www.officebroker.ae/$1 [L,R=301]
 
-  # Force the canonical www host (avoids duplicate-content indexing of the bare domain)
-  RewriteCond %{HTTP_HOST} ^officerental\.ae$ [NC]
-  RewriteRule ^(.*)$ https://www.officerental.ae/$1 [L,R=301]
+  # Static export emits /route/index.html — send direct hits on those files to the clean URL.
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
 
-  # Legacy static-site URLs (e.g. /index.html, /about.html) -> clean trailing-slash routes
-  RewriteRule ^index\.html$ / [R=301,L]
+  # Legacy static-site URLs (e.g. /about.html) -> clean trailing-slash routes.
+  # Skip real files (404.html and anything else the export actually emits).
+  RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^(.+)\.html$ /$1/ [R=301,L]
 
   # Canonicalize non-trailing-slash URLs to trailing-slash (matches trailingSlash: true in next.config.js)
@@ -25,15 +28,52 @@ Options -Indexes
 ErrorDocument 404 /404.html
 
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/xml text/xml text/plain image/svg+xml
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+  AddType image/avif .avif
 </IfModule>
 
 <IfModule mod_expires.c>
   ExpiresActive On
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType image/png "access plus 1 year"
-  ExpiresByType image/webp "access plus 1 year"
-  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/xml "access plus 1 hour"
+  ExpiresByType text/xml "access plus 1 hour"
+  ExpiresByType text/plain "access plus 1 hour"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/avif "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # HTML must revalidate so deploys show up immediately (its JS/CSS references change per build).
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Next.js emits content-hashed file names under /_next/static/ — safe to cache forever.
+  <If "%{REQUEST_URI} =~ m#^/_next/static/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  # Images keep fixed names (/images/...), so they get a month, not "immutable":
+  # a replaced photo still reaches visitors without renaming the file.
+  <FilesMatch "\.(jpe?g|png|webp|avif|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  # Never cache the form handler's responses.
+  <Files "send-enquiry.php">
+    Header set Cache-Control "no-store"
+  </Files>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>

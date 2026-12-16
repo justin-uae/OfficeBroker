@@ -22,7 +22,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wide">Quick Links</h4>
+            <h2 className="text-sm font-semibold text-white uppercase tracking-wide">Quick Links</h2>
             <ul className="mt-4 space-y-2 text-sm">
               {NAV_LINKS.map((l) => (
                 <li key={l.href}>
@@ -35,7 +35,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wide">Contact Info</h4>
+            <h2 className="text-sm font-semibold text-white uppercase tracking-wide">Contact Info</h2>
             <ul className="mt-4 space-y-2 text-sm text-brand-200">
               <li>{SITE.address}</li>
               <li>
@@ -53,7 +53,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wide">Legal</h4>
+            <h2 className="text-sm font-semibold text-white uppercase tracking-wide">Legal</h2>
             <ul className="mt-4 space-y-2 text-sm">
               <li><Link href="/privacy" className="text-brand-200 hover:text-white">Privacy Policy</Link></li>
               <li><Link href="/terms" className="text-brand-200 hover:text-white">Terms &amp; Conditions</Link></li>

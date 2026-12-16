@@ -52,6 +52,9 @@ if ($name === '' || $email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL))
 $to      = 'info@officebroker.ae';
 $subject = 'New Office Enquiry from ' . $name;
 
+date_default_timezone_set('Asia/Dubai');
+$timestamp = date('j M l Y');
+
 function email_row(string $label, string $value): string {
     if ($value === '') {
         return '';
@@ -73,6 +76,7 @@ $body = '<!DOCTYPE html><html><body style="margin:0;padding:0;background-color:#
     . '<tr><td style="padding:32px;">'
     . '<h2 style="margin:0 0 16px;font-size:18px;color:#0f172a;">New Enquiry Received</h2>'
     . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">'
+    . email_row('Received', htmlspecialchars($timestamp))
     . email_row('Name', htmlspecialchars($name))
     . email_row('Email', htmlspecialchars($email))
     . email_row('Phone', htmlspecialchars($phone))

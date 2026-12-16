@@ -18,7 +18,7 @@ export default function TownCard({ town }: { town: Town }) {
         />
       </div>
       <div className="p-6">
-        <span className="text-xs font-semibold uppercase tracking-wide text-accent-600">{town.region}</span>
+        <span className="text-xs font-semibold uppercase tracking-wide text-accent-700">{town.region}</span>
         <h3 className="mt-2 text-lg font-semibold text-slate-900 group-hover:text-brand-700">
           Office Space in {town.name}
         </h3>

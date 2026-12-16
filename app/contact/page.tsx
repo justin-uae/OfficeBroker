@@ -25,22 +25,22 @@ export default function ContactPage() {
         <div className="mt-12 grid lg:grid-cols-2 gap-12">
           <div className="space-y-6">
             <div>
-              <h3 className="font-semibold text-slate-900">Location</h3>
+              <h2 className="font-semibold text-slate-900">Location</h2>
               <p className="text-slate-600">{SITE.address}</p>
               <a href={SITE.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-brand-700">
                 View Location on Google Maps →
               </a>
             </div>
             <div>
-              <h3 className="font-semibold text-slate-900">Phone</h3>
+              <h2 className="font-semibold text-slate-900">Phone</h2>
               <a href={SITE.phoneHref} className="text-slate-600">{SITE.phone}</a>
             </div>
             <div>
-              <h3 className="font-semibold text-slate-900">Email</h3>
+              <h2 className="font-semibold text-slate-900">Email</h2>
               <a href={`mailto:${SITE.email}`} className="text-slate-600">{SITE.email}</a>
             </div>
             <div>
-              <h3 className="font-semibold text-slate-900">WhatsApp</h3>
+              <h2 className="font-semibold text-slate-900">WhatsApp</h2>
               <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="text-slate-600">
                 Chat with us on WhatsApp
               </a>

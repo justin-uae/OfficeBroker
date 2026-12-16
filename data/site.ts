@@ -26,6 +26,13 @@ export const SITE = {
 // app on PHP-capable hosting. Update if the handler moves.
 export const FORM_ENDPOINT = "/send-enquiry.php";
 
+// Total Business Centres CRM's public lead-capture endpoint — enquiries are forwarded here in
+// addition to send-enquiry.php (see ContactForm.tsx), not instead of it. Overridable at build
+// time via NEXT_PUBLIC_CRM_API_URL since this is a static export (env vars are baked in at
+// build time, so set it wherever `next build` actually runs if that isn't this machine).
+export const CRM_API_URL =
+  process.env.NEXT_PUBLIC_CRM_API_URL || "https://www.crm.totalproperty.ae/api/public/web-form-leads";
+
 // From the officebroker.ae reCAPTCHA v2 (checkbox) site — replace with the
 // real site key. The matching secret key lives in public/send-enquiry.php.
 export const RECAPTCHA_SITE_KEY = "6Lf7nE4tAAAAAFCmsOExtSiwNnHTq9U7NJ3CMHur";
@@ -46,6 +53,9 @@ export const PRICING_PACKAGES = [
     name: "Coworking",
     price: "350",
     period: "AED / MONTHLY",
+    // UN/CEFACT unit code for structured data (lib/schema.ts): MON = month, ANN = year.
+    unitCode: "MON",
+    serviceType: "Coworking space",
     features: [
       "Shared Office",
       "Dedicated Desk",
@@ -68,6 +78,8 @@ export const PRICING_PACKAGES = [
     name: "Private Office",
     price: "22,999",
     period: "AED / YEARLY",
+    unitCode: "ANN",
+    serviceType: "Serviced private office",
     features: [
       "4 Person Office",
       "Fully Furnished",

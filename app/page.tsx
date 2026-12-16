@@ -112,13 +112,13 @@ export default function HomePage() {
       <section className="py-20 bg-white">
         <div className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
           <div>
-            <span className="text-sm font-semibold uppercase tracking-wide text-accent-600">About Us</span>
+            <span className="text-sm font-semibold uppercase tracking-wide text-accent-700">About Us</span>
             <h2 className="mt-2 text-3xl font-bold text-slate-900">{ABOUT_CONTENT.heading}</h2>
             <p className="mt-4 text-slate-600 leading-relaxed">{ABOUT_CONTENT.body}</p>
             <div className="mt-6 grid sm:grid-cols-2 gap-6">
               {ABOUT_CONTENT.points.map((p) => (
                 <div key={p.title}>
-                  <h4 className="font-semibold text-slate-900">{p.title}</h4>
+                  <h3 className="font-semibold text-slate-900">{p.title}</h3>
                   <p className="text-sm text-slate-600">{p.text}</p>
                 </div>
               ))}

@@ -24,6 +24,8 @@ const config: Config = {
         accent: {
           500: "#d4a73a",
           600: "#b8892a",
+          // Text-on-white shade: 600 is only ~3:1 on white, below WCAG AA for small text.
+          700: "#8a6516",
         },
       },
       fontFamily: {

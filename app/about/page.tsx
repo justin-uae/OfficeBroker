@@ -48,7 +48,7 @@ export default function AboutPage() {
         <div className="mt-10 grid sm:grid-cols-2 gap-8 max-w-2xl">
           {ABOUT_CONTENT.points.map((p) => (
             <div key={p.title} className="rounded-2xl border border-slate-200 p-6">
-              <h3 className="font-semibold text-slate-900">{p.title}</h3>
+              <h2 className="font-semibold text-slate-900">{p.title}</h2>
               <p className="mt-2 text-sm text-slate-600">{p.text}</p>
             </div>
           ))}

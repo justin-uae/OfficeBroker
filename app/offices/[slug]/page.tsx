@@ -51,7 +51,7 @@ export default function TownPage({ params }: { params: { slug: string } }) {
               { label: "Towns", href: "/offices" },
               { label: town.name },
             ]}
-          />
+          tone="dark" />
           <h1 className="mt-4 text-4xl font-bold">Office Space for Rent in {town.name}</h1>
           <p className="mt-3 text-brand-200 max-w-2xl">
             Compare {town.officeType} in {town.name}, Abu Dhabi. Coworking from {PRICING_PACKAGES[0].price} AED/month,

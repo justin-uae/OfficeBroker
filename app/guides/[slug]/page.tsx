@@ -6,6 +6,8 @@ import { withTrailingSlash } from "@/lib/seo";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactForm from "@/components/ContactForm";
 import { pageMetadata } from "@/lib/seo";
+import { orgRef } from "@/lib/schema";
+import { lastModified } from "@/lib/lastmod";
 
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
@@ -26,6 +28,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
   if (!guide) return notFound();
 
   const articleUrl = `${SITE.url}${withTrailingSlash(`/guides/${guide.slug}`)}`;
+  const dateModified = lastModified("data/guides.ts");
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -33,8 +36,10 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
     description: guide.excerpt,
     articleSection: guide.category,
     mainEntityOfPage: articleUrl,
-    author: { "@type": "Organization", name: SITE.name, url: SITE.url },
-    publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
+    inLanguage: "en-AE",
+    ...(dateModified ? { dateModified: dateModified.toISOString() } : {}),
+    author: orgRef,
+    publisher: orgRef,
   };
 
   return (
@@ -49,7 +54,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
               { label: "Guides", href: "/guides" },
               { label: guide.title },
             ]}
-          />
+          tone="dark" />
           <span className="mt-4 inline-block text-xs font-semibold uppercase tracking-wide text-accent-500">
             {guide.category}
           </span>

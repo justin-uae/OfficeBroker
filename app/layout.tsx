@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { SITE } from "@/data/site";
+import { ORG_ID, WEBSITE_ID } from "@/lib/schema";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     title: "Office Space Rental Abu Dhabi | Co Working Space & Virtual Office | Office Broker",
     description:
       "Office Rental Abu Dhabi made easy. Rent Office Abu Dhabi space, Virtual Office Abu Dhabi packages, Co Working Space Abu Dhabi desks, and Meeting Rooms Rental Abu Dhabi — all in one place with Office Broker.",
-    images: [{ url: "/images/about/abu-dhabi-skyline.jpg", width: 1920, height: 1280, alt: "Abu Dhabi city skyline" }],
+    images: [{ url: "/images/about/abu-dhabi-skyline.jpg", width: 1600, height: 852, alt: "Abu Dhabi city skyline" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -39,14 +39,21 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   robots: { index: true, follow: true },
+  // Search Console HTML-tag verification. Set NEXT_PUBLIC_GSC_VERIFICATION to the token from
+  // Search Console > Settings > Ownership verification at build time (static export bakes it in).
+  // Omitted when unset — DNS verification of the domain property needs nothing here.
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } }
+    : {}),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const orgJsonLd = {
-    "@context": "https://schema.org",
     "@type": "RealEstateAgent",
+    "@id": ORG_ID,
     name: SITE.name,
-    url: SITE.url,
+    description: SITE.description,
+    url: `${SITE.url}/`,
     telephone: SITE.phone,
     email: SITE.email,
     address: {
@@ -61,7 +68,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       longitude: 54.3663172,
     },
     openingHours: "Mo-Fr 09:00-18:00",
+    areaServed: { "@type": "City", name: "Abu Dhabi" },
     sameAs: Object.values(SITE.social),
+  };
+  const siteJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      orgJsonLd,
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        url: `${SITE.url}/`,
+        name: SITE.name,
+        inLanguage: "en-AE",
+        publisher: { "@id": ORG_ID },
+      },
+    ],
   };
 
   return (
@@ -69,13 +91,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
         <Header />
         <main>{children}</main>
         <Footer />
         <WhatsAppButton />
-        <Script src="https://www.google.com/recaptcha/api.js" strategy="afterInteractive" />
       </body>
     </html>
   );
