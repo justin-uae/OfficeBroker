@@ -41,3 +41,16 @@ export function packageOffer(pkg: Package, opts: { url: string; location?: { nam
     },
   };
 }
+
+/** FAQPage node for a list of question/answer pairs that are visible on the page. */
+export function faqPage(faqs: { q: string; a: string }[], url: string) {
+  return {
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}

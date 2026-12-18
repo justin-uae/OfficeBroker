@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE, NAV_LINKS } from "@/data/site";
 import MobileNav from "@/components/MobileNav";
+import ServicesMenu from "@/components/ServicesMenu";
 
 export default function Header() {
   return (
@@ -14,21 +15,26 @@ export default function Header() {
           </Link>
 
           <nav className="hidden lg:flex items-center gap-7">
-            {NAV_LINKS.map((link) => (
+            {NAV_LINKS.map((link) =>
+              link.href === "/services" ? (
+                <ServicesMenu key={link.href} />
+              ) : (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-slate-600 hover:text-brand-700 transition-colors"
+                className="py-2 text-sm font-medium text-slate-600 hover:text-brand-700 transition-colors"
               >
                 {link.label}
               </Link>
-            ))}
+              ),
+            )}
           </nav>
 
           <div className="flex items-center gap-3 sm:gap-4">
             <a
               href={SITE.phoneHref}
-              className="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-brand-900"
+              data-track-location="header"
+              className="hidden xl:inline-flex items-center gap-2 py-2 text-sm font-semibold text-brand-900"
             >
               {SITE.phone}
             </a>

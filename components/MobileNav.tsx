@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { SITE, NAV_LINKS } from "@/data/site";
+import { SERVICE_NAV } from "@/data/service-nav";
 
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -39,19 +40,44 @@ export default function MobileNav() {
           className="absolute inset-x-0 top-full z-40 max-h-[calc(100vh-5rem)] overflow-y-auto border-b border-slate-100 bg-white shadow-lg"
         >
           <nav className="flex flex-col divide-y divide-slate-100 px-4">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="py-3 text-sm font-medium text-slate-700 hover:text-brand-700"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {NAV_LINKS.map((link) =>
+              link.href === "/services" ? (
+                <div key={link.href} className="py-3">
+                  <Link
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className="text-sm font-medium text-slate-700 hover:text-brand-700"
+                  >
+                    Services
+                  </Link>
+                  <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2 pl-3">
+                    {SERVICE_NAV.map((s) => (
+                      <li key={s.slug}>
+                        <Link
+                          href={`/services/${s.slug}`}
+                          onClick={() => setOpen(false)}
+                          className="text-sm text-slate-600 hover:text-brand-700"
+                        >
+                          {s.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="py-3 text-sm font-medium text-slate-700 hover:text-brand-700"
+                >
+                  {link.label}
+                </Link>
+              ),
+            )}
           </nav>
           <div className="flex flex-col gap-3 border-t border-slate-100 px-4 py-4">
-            <a href={SITE.phoneHref} className="text-sm font-semibold text-brand-900">
+            <a href={SITE.phoneHref} data-track-location="mobile-nav" className="text-sm font-semibold text-brand-900">
               {SITE.phone}
             </a>
             <Link

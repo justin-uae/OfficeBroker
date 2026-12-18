@@ -5,7 +5,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Office Space by Town in Abu Dhabi",
+  title: "Office Space by Area in Abu Dhabi",
   description:
     "Browse office space by town across Abu Dhabi, from Corniche-facing towers to value-focused mainland districts, and find the right area for your business.",
   path: "/offices",
@@ -17,11 +17,10 @@ export default function OfficesIndexPage() {
   return (
     <section className="py-16 bg-white">
       <div className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8">
-        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Towns" }]} />
-        <h1 className="mt-4 text-4xl font-bold text-slate-900">Office Space by Town in Abu Dhabi</h1>
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Areas" }]} />
+        <h1 className="mt-4 text-3xl sm:text-4xl font-bold text-slate-900">Office Space by Area in Abu Dhabi</h1>
         <p className="mt-3 text-slate-600 max-w-2xl">
-          Office Broker lists office rental, coworking, and serviced office space across {TOWNS.length} towns and
-          districts in Abu Dhabi, from Corniche-facing towers to value-focused mainland business centres.
+          Office Broker arranges serviced offices, coworking and virtual offices across {TOWNS.length} areas of Abu Dhabi, from Corniche-facing towers to value-focused mainland business centres.
         </p>
 
         {REGIONS.map((region) => {

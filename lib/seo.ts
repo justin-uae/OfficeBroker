@@ -7,11 +7,19 @@ export function withTrailingSlash(path: string): string {
 }
 
 /** Builds matching canonical + Open Graph + Twitter fields from a page's own title/description. */
-export function pageMetadata(opts: { title: string; description: string; path: string; image?: string }): Metadata {
+// absoluteTitle: use the title as-is instead of appending the layout's "| Office Broker" template
+// (for titles that already carry the brand, or are written to fit the ~60-character SERP limit).
+export function pageMetadata(opts: {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+  absoluteTitle?: boolean;
+}): Metadata {
   const { title, description, image = "/images/about/abu-dhabi-skyline.jpg" } = opts;
   const path = withTrailingSlash(opts.path);
   return {
-    title,
+    title: opts.absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: { title, description, url: path, images: [{ url: image }] },

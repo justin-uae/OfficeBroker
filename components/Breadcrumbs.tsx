@@ -29,7 +29,7 @@ export default function Breadcrumbs({ items, tone = "light" }: { items: Crumb[];
         {items.map((item, i) => (
           <li key={i} className="flex items-center gap-1.5">
             {item.href ? (
-              <Link href={item.href} className={dark ? "hover:text-white" : "hover:text-brand-700"}>{item.label}</Link>
+              <Link href={item.href} className={`inline-block py-1 ${dark ? "hover:text-white" : "hover:text-brand-700"}`}>{item.label}</Link>
             ) : (
               <span aria-current="page" className={dark ? "text-white" : "text-slate-900"}>{item.label}</span>
             )}

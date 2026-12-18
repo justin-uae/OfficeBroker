@@ -1,19 +1,24 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { SITE, PRICING_PACKAGES, SERVICES, AMENITIES, ABOUT_CONTENT, FEATURED_BUILDINGS } from "@/data/site";
+import { SITE, PRICING_PACKAGES, AMENITIES, ABOUT_CONTENT, FEATURED_BUILDINGS } from "@/data/site";
+import { SERVICES_PAGES } from "@/data/services";
+import { faqPage } from "@/lib/schema";
 import { TOWNS } from "@/data/towns";
 import { GUIDES } from "@/data/guides";
 import PricingCard from "@/components/PricingCard";
 import TownCard from "@/components/TownCard";
 import GuideCard from "@/components/GuideCard";
-import ContactForm from "@/components/ContactForm";
+import QuoteCard from "@/components/QuoteCard";
+import Testimonials from "@/components/Testimonials";
+import CaseStudies from "@/components/CaseStudies";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Office Space Rental Abu Dhabi | Coworking & Virtual Offices",
+  title: "Office Space for Rent in Abu Dhabi | Office Broker",
+  absoluteTitle: true,
   description:
-    "Find and rent office space in Abu Dhabi, from coworking desks to private suites and virtual offices. Compare prices and book with Office Broker today.",
+    "Rent office space in Abu Dhabi: serviced private offices from 22,999 AED/year, coworking from 350 AED/month, virtual offices and meeting rooms across 33 areas.",
   path: "/",
 });
 
@@ -26,36 +31,75 @@ const AMENITY_GUIDES: Record<string, string> = {
   "B2B Opportunities": "abu-dhabi-office-market-overview",
 };
 
+const STEPS = [
+  {
+    title: "Tell us what you need",
+    text: "Headcount, preferred area, budget and must-have amenities — by form, phone or WhatsApp.",
+  },
+  {
+    title: "Compare a shortlist",
+    text: "We shortlist offices from the business centres we work with and compare what each price really includes.",
+  },
+  {
+    title: "View, sign and move in",
+    text: "We arrange viewings and help with the Tawtheeq contract. Furnished offices are usually ready within days.",
+  },
+];
+
+const HOME_FAQS = [
+  {
+    q: "How much does office space cost in Abu Dhabi?",
+    a: `As a guide, coworking desks start from ${PRICING_PACKAGES[0].price} AED per month and a fully furnished four-person private office on a Tawtheeq contract starts from ${PRICING_PACKAGES[1].price} AED per year. Prices vary by building, area and term.`,
+  },
+  {
+    q: "Which is better for me: coworking, a private office or a virtual office?",
+    a: "Coworking is usually cheapest for one to three people; a private office tends to be better value from about four people who need a desk daily; a virtual office suits businesses that mainly need an address for licensing and occasional meeting rooms.",
+  },
+  {
+    q: "Do your offices come with a Tawtheeq contract?",
+    a: "Private offices are offered on Tawtheeq-registered contracts, which you typically need for trade licence renewals, employee visas and corporate bank accounts.",
+  },
+  {
+    q: "Which areas of Abu Dhabi do you cover?",
+    a: "We cover 33 areas, including the Corniche, Al Maryah Island, Al Reem Island, Hamdan Street, Khalidiyah, Khalifa City, Mussafah, Yas Island and Masdar City.",
+  },
+];
+
 export default function HomePage() {
+  const faqJsonLd = { "@context": "https://schema.org", ...faqPage(HOME_FAQS, `${SITE.url}/`) };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       {/* Hero */}
       <section className="relative bg-brand-950 text-white">
-        <div className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8 py-24 grid lg:grid-cols-2 gap-12 items-center">
-          <div>
+        <div className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+          <div className="min-w-0">
             <span className="inline-block text-xs font-semibold uppercase tracking-wide text-accent-500 mb-3">
-              Office Space Rental Abu Dhabi
+              Serviced offices · Coworking · Virtual offices
             </span>
-            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">Office Space Rental in Abu Dhabi</h1>
-            <p className="mt-4 text-lg text-brand-200">{SITE.subTagline}</p>
+            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">Office Space for Rent in Abu Dhabi</h1>
             <p className="mt-4 text-brand-200 max-w-xl">
-              Office Broker is Abu Dhabi's trusted partner for coworking desks, private offices, virtual offices,
-              and meeting rooms — whatever your business needs, we'll help you find the right space quickly and
-              at the right price.
+              Office Broker helps you compare and rent furnished private offices, coworking desks, virtual offices
+              and meeting rooms across Abu Dhabi — one enquiry, a shortlist that fits your team and budget, and help
+              with the Tawtheeq contract.
             </p>
+            <ul className="mt-6 grid sm:grid-cols-2 gap-2 text-sm text-brand-100 max-w-xl">
+              <li>✓ Coworking from {PRICING_PACKAGES[0].price} AED/month</li>
+              <li>✓ Private offices from {PRICING_PACKAGES[1].price} AED/year</li>
+              <li>✓ Offices across 33 Abu Dhabi areas</li>
+              <li>✓ Tawtheeq contracts, no utility bills</li>
+            </ul>
             <div className="mt-8 flex flex-wrap gap-4">
-              <Link href="/contact" className="rounded-full bg-accent-500 px-6 py-3 font-semibold text-brand-950 hover:bg-accent-600 transition-colors">
-                Send a Message
+              <Link href="/services" className="rounded-full bg-accent-500 px-6 py-3 font-semibold text-brand-950 hover:bg-accent-600 transition-colors">
+                Explore Services
               </Link>
-              <a href={SITE.phoneHref} className="rounded-full border border-white/30 px-6 py-3 font-semibold hover:bg-white/10 transition-colors">
+              <a href={SITE.phoneHref} data-track-location="home-hero" className="rounded-full border border-white/30 px-6 py-3 font-semibold hover:bg-white/10 transition-colors">
                 Call Us: {SITE.phone}
               </a>
             </div>
           </div>
-          <div className="rounded-2xl bg-white p-6">
-            <h2 className="text-slate-900 font-semibold mb-4">Request a Call Back</h2>
-            <ContactForm context="homepage-hero" bare />
-          </div>
+          <QuoteCard context="homepage-hero" />
         </div>
       </section>
 
@@ -81,7 +125,7 @@ export default function HomePage() {
               />
             ))}
           </div>
-          <Link href="/pricing" className="mt-8 inline-block text-sm font-semibold text-brand-700">
+          <Link href="/pricing" className="mt-8 inline-block py-1 text-sm font-semibold text-brand-700">
             See full pricing details →
           </Link>
         </div>
@@ -90,21 +134,42 @@ export default function HomePage() {
       {/* Services */}
       <section className="py-20 bg-slate-50">
         <div className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-slate-900 max-w-2xl">
-            We offer you the most creative and cost effective office space solutions
-          </h2>
+          <h2 className="text-3xl font-bold text-slate-900 max-w-2xl">Office space solutions for every stage of your business</h2>
           <p className="mt-3 text-slate-600 max-w-2xl">
-            Team up with Office Broker and save time and money by finding the most suitable office for your new or
-            existing business.
+            From a single desk to a 20-person office, choose the option that fits — or tell us what you need and
+            we&apos;ll recommend one.
           </p>
-          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {SERVICES.map((s) => (
-              <div key={s.name} className="rounded-2xl bg-white border border-slate-200 p-6">
-                <h3 className="font-semibold text-slate-900">{s.name}</h3>
-                <p className="mt-2 text-sm text-slate-600">{s.blurb}</p>
-              </div>
+          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {SERVICES_PAGES.map((s) => (
+              <Link
+                key={s.slug}
+                href={`/services/${s.slug}`}
+                className="group flex flex-col rounded-2xl bg-white border border-slate-200 p-6 hover:border-brand-500 transition-colors"
+              >
+                <h3 className="font-semibold text-slate-900 group-hover:text-brand-700">{s.h1}</h3>
+                <p className="mt-2 text-sm text-slate-600 flex-1">{s.summary}</p>
+                <span className="mt-4 text-sm font-semibold text-brand-700">Learn more →</span>
+              </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="py-20 bg-white">
+        <div className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-slate-900">How it works</h2>
+          <ol className="mt-10 grid md:grid-cols-3 gap-6">
+            {STEPS.map((step, i) => (
+              <li key={step.title} className="rounded-2xl border border-slate-200 p-6">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-700 text-sm font-bold text-white">
+                  {i + 1}
+                </span>
+                <h3 className="mt-4 font-semibold text-slate-900">{step.title}</h3>
+                <p className="mt-2 text-sm text-slate-600">{step.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -123,7 +188,7 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-            <Link href="/about" className="mt-6 inline-block text-sm font-semibold text-brand-700">
+            <Link href="/about" className="mt-6 inline-block py-1 text-sm font-semibold text-brand-700">
               More About Us →
             </Link>
           </div>
@@ -166,7 +231,7 @@ export default function HomePage() {
                 {AMENITY_GUIDES[a.name] && (
                   <Link
                     href={`/guides/${AMENITY_GUIDES[a.name]}`}
-                    className="mt-4 inline-block text-sm font-semibold text-brand-700"
+                    className="mt-4 inline-block py-1 text-sm font-semibold text-brand-700"
                   >
                     Learn More →
                   </Link>
@@ -186,13 +251,13 @@ export default function HomePage() {
               <div key={b.name} className="rounded-2xl border border-slate-200 p-6">
                 <h3 className="font-semibold text-slate-900">{b.name}</h3>
                 <p className="mt-2 text-sm text-slate-600">{b.blurb}</p>
-                <Link href={`/office-locations/${b.slug}`} className="mt-4 inline-block text-sm font-semibold text-brand-700">
+                <Link href={`/office-locations/${b.slug}`} className="mt-4 inline-block py-1 text-sm font-semibold text-brand-700">
                   View Details →
                 </Link>
               </div>
             ))}
           </div>
-          <Link href="/office-locations" className="mt-8 inline-block text-sm font-semibold text-brand-700">
+          <Link href="/office-locations" className="mt-8 inline-block py-1 text-sm font-semibold text-brand-700">
             View all office locations →
           </Link>
         </div>
@@ -201,17 +266,17 @@ export default function HomePage() {
       {/* Towns */}
       <section className="py-20 bg-slate-50">
         <div className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-slate-900">Office Space by Town in Abu Dhabi</h2>
+          <h2 className="text-3xl font-bold text-slate-900">Office Space by Area in Abu Dhabi</h2>
           <p className="mt-3 text-slate-600 max-w-2xl">
-            Browse office rental options across {TOWNS.length}+ towns and districts across Abu Dhabi.
+            Browse office options across {TOWNS.length} areas of Abu Dhabi.
           </p>
           <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {TOWNS.slice(0, 6).map((t) => (
               <TownCard key={t.slug} town={t} />
             ))}
           </div>
-          <Link href="/offices" className="mt-8 inline-block text-sm font-semibold text-brand-700">
-            View all {TOWNS.length} towns →
+          <Link href="/offices" className="mt-8 inline-block py-1 text-sm font-semibold text-brand-700">
+            View all {TOWNS.length} areas →
           </Link>
         </div>
       </section>
@@ -225,9 +290,27 @@ export default function HomePage() {
               <GuideCard key={g.slug} guide={g} />
             ))}
           </div>
-          <Link href="/guides" className="mt-8 inline-block text-sm font-semibold text-brand-700">
+          <Link href="/guides" className="mt-8 inline-block py-1 text-sm font-semibold text-brand-700">
             View all guides →
           </Link>
+        </div>
+      </section>
+
+      <Testimonials />
+      <CaseStudies />
+
+      {/* FAQ */}
+      <section className="py-20 bg-slate-50">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-slate-900">Frequently asked questions</h2>
+          <div className="mt-8 space-y-6">
+            {HOME_FAQS.map((f) => (
+              <div key={f.q}>
+                <h3 className="font-semibold text-slate-900">{f.q}</h3>
+                <p className="mt-1 text-slate-600">{f.a}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -238,7 +321,7 @@ export default function HomePage() {
             We don't just provide office solutions — we help build businesses grow stronger.
           </h2>
           <p className="mt-3 text-brand-200">For a free consultation with our office advisors please give us a call.</p>
-          <a href={SITE.phoneHref} className="mt-8 inline-block rounded-full bg-accent-500 px-8 py-3 font-semibold text-brand-950 hover:bg-accent-600">
+          <a href={SITE.phoneHref} data-track-location="home-cta" className="mt-8 inline-block rounded-full bg-accent-500 px-8 py-3 font-semibold text-brand-950 hover:bg-accent-600">
             Call {SITE.phone}
           </a>
         </div>

@@ -43,6 +43,10 @@ $name    = clean($_POST['name'] ?? '');
 $email   = filter_var(clean($_POST['email'] ?? ''), FILTER_SANITIZE_EMAIL);
 $phone   = clean($_POST['phone'] ?? '');
 $context = clean($_POST['context'] ?? '');
+$page    = substr(clean($_POST['page'] ?? ''), 0, 300);
+// Free-text in the request but only ever a short dropdown label — cap length defensively.
+$interest = substr(clean($_POST['interest'] ?? ''), 0, 100);
+$teamSize = substr(clean($_POST['team_size'] ?? ''), 0, 50);
 $message = trim((string) ($_POST['message'] ?? ''));
 
 if ($name === '' || $email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -50,7 +54,7 @@ if ($name === '' || $email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL))
 }
 
 $to      = 'info@officebroker.ae';
-$subject = 'New Office Enquiry from ' . $name;
+$subject = 'New Office Enquiry from ' . $name . ($interest !== '' ? ' - ' . $interest : '');
 
 date_default_timezone_set('Asia/Dubai');
 $timestamp = date('j M l Y');
@@ -80,7 +84,10 @@ $body = '<!DOCTYPE html><html><body style="margin:0;padding:0;background-color:#
     . email_row('Name', htmlspecialchars($name))
     . email_row('Email', htmlspecialchars($email))
     . email_row('Phone', htmlspecialchars($phone))
+    . email_row('Interested in', htmlspecialchars($interest))
+    . email_row('Team size', htmlspecialchars($teamSize))
     . email_row('Source', htmlspecialchars($context))
+    . email_row('Page', htmlspecialchars($page))
     . '</table>'
     . ($message !== ''
         ? '<div style="margin-top:20px;">'

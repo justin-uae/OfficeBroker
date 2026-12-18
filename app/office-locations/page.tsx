@@ -38,7 +38,7 @@ export default function OfficeLocationsPage() {
               <div className="p-6">
                 <h2 className="font-semibold text-slate-900">{b.name}</h2>
                 <p className="mt-2 text-sm text-slate-600">{b.blurb}</p>
-                <Link href={`/office-locations/${b.slug}`} className="mt-4 inline-block text-sm font-semibold text-brand-700">
+                <Link href={`/office-locations/${b.slug}`} className="mt-4 inline-block py-1 text-sm font-semibold text-brand-700">
                   Learn More<span className="sr-only"> about {b.name}</span> →
                 </Link>
               </div>

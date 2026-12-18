@@ -25,7 +25,7 @@ export default function TownCard({ town }: { town: Town }) {
         <p className="mt-2 text-sm text-slate-600 line-clamp-3">
           {town.name} is {town.summary}.
         </p>
-        <span className="mt-4 inline-block text-sm font-semibold text-brand-700">View offices →</span>
+        <span className="mt-4 inline-block py-1 text-sm font-semibold text-brand-700">View offices →</span>
       </div>
     </Link>
   );

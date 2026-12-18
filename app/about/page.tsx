@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ABOUT_CONTENT, AMENITIES, SITE } from "@/data/site";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import Advisors from "@/components/Advisors";
+import CaseStudies from "@/components/CaseStudies";
+import Testimonials from "@/components/Testimonials";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -13,6 +16,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function AboutPage() {
   return (
+    <>
     <section className="py-16 bg-white">
       <div className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
@@ -76,7 +80,11 @@ export default function AboutPage() {
             </div>
           ))}
         </div>
+        <Advisors />
       </div>
     </section>
+    <Testimonials />
+    <CaseStudies />
+    </>
   );
 }
